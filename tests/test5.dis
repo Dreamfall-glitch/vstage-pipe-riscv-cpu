@@ -1,0 +1,124 @@
+
+test5.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	10000eb7          	lui	x29,0x10000
+   4:	00006137          	lui	x2,0x6
+   8:	03500293          	addi	x5,x0,53
+   c:	005ea023          	sw	x5,0(x29) # 10000000 <UART_TX>
+  10:	00c00413          	addi	x8,x0,12
+  14:	00000493          	addi	x9,x0,0
+
+00000018 <t1_loop>:
+  18:	00148493          	addi	x9,x9,1
+  1c:	fff40413          	addi	x8,x8,-1
+  20:	fe041ce3          	bne	x8,x0,18 <t1_loop>
+  24:	00c00293          	addi	x5,x0,12
+  28:	12549a63          	bne	x9,x5,15c <fail>
+  2c:	03100293          	addi	x5,x0,49
+  30:	005ea023          	sw	x5,0(x29)
+  34:	00900413          	addi	x8,x0,9
+  38:	00000493          	addi	x9,x0,0
+
+0000003c <t2_loop>:
+  3c:	00148493          	addi	x9,x9,1
+  40:	fff40413          	addi	x8,x8,-1
+  44:	fe041ce3          	bne	x8,x0,3c <t2_loop>
+  48:	00900293          	addi	x5,x0,9
+  4c:	10549863          	bne	x9,x5,15c <fail>
+  50:	03200293          	addi	x5,x0,50
+  54:	005ea023          	sw	x5,0(x29)
+  58:	00000993          	addi	x19,x0,0
+  5c:	00198993          	addi	x19,x19,1
+  60:	00198993          	addi	x19,x19,1
+  64:	00200293          	addi	x5,x0,2
+  68:	0e599a63          	bne	x19,x5,15c <fail>
+  6c:	00000913          	addi	x18,x0,0
+  70:	00000397          	auipc	x7,0x0
+  74:	08438393          	addi	x7,x7,132 # f4 <indirect_a>
+  78:	000380e7          	jalr	x1,0(x7)
+  7c:	00000397          	auipc	x7,0x0
+  80:	08038393          	addi	x7,x7,128 # fc <indirect_b>
+  84:	000380e7          	jalr	x1,0(x7)
+  88:	03300293          	addi	x5,x0,51
+  8c:	0c591863          	bne	x18,x5,15c <fail>
+  90:	03300293          	addi	x5,x0,51
+  94:	005ea023          	sw	x5,0(x29)
+  98:	00000a13          	addi	x20,x0,0
+  9c:	068000ef          	jal	x1,104 <ras_a>
+
+000000a0 <ras_return_ok>:
+  a0:	00500293          	addi	x5,x0,5
+  a4:	0a5a1c63          	bne	x20,x5,15c <fail>
+  a8:	03400293          	addi	x5,x0,52
+  ac:	005ea023          	sw	x5,0(x29)
+  b0:	00000297          	auipc	x5,0x0
+  b4:	09c28293          	addi	x5,x5,156 # 14c <trap_handler>
+  b8:	30529073          	csrrw	x0,mtvec,x5
+  bc:	00000073          	ecall
+  c0:	00600413          	addi	x8,x0,6
+  c4:	00000493          	addi	x9,x0,0
+
+000000c8 <t5_loop>:
+  c8:	00148493          	addi	x9,x9,1
+  cc:	fff40413          	addi	x8,x8,-1
+  d0:	fe041ce3          	bne	x8,x0,c8 <t5_loop>
+  d4:	00600293          	addi	x5,x0,6
+  d8:	08549263          	bne	x9,x5,15c <fail>
+  dc:	04500293          	addi	x5,x0,69
+  e0:	005ea023          	sw	x5,0(x29)
+  e4:	00100293          	addi	x5,x0,1
+  e8:	ff400313          	addi	x6,x0,-12
+  ec:	00532023          	sw	x5,0(x6)
+  f0:	0800006f          	jal	x0,170 <done>
+
+000000f4 <indirect_a>:
+  f4:	01190913          	addi	x18,x18,17
+  f8:	00008067          	jalr	x0,0(x1)
+
+000000fc <indirect_b>:
+  fc:	02290913          	addi	x18,x18,34
+ 100:	00008067          	jalr	x0,0(x1)
+
+00000104 <ras_a>:
+ 104:	ffc10113          	addi	x2,x2,-4 # 5ffc <done+0x5e8c>
+ 108:	00112023          	sw	x1,0(x2)
+ 10c:	001a0a13          	addi	x20,x20,1
+ 110:	014000ef          	jal	x1,124 <ras_b>
+ 114:	001a0a13          	addi	x20,x20,1
+ 118:	00012083          	lw	x1,0(x2)
+ 11c:	00410113          	addi	x2,x2,4
+ 120:	00008067          	jalr	x0,0(x1)
+
+00000124 <ras_b>:
+ 124:	ffc10113          	addi	x2,x2,-4
+ 128:	00112023          	sw	x1,0(x2)
+ 12c:	001a0a13          	addi	x20,x20,1
+ 130:	014000ef          	jal	x1,144 <ras_c>
+ 134:	001a0a13          	addi	x20,x20,1
+ 138:	00012083          	lw	x1,0(x2)
+ 13c:	00410113          	addi	x2,x2,4
+ 140:	00008067          	jalr	x0,0(x1)
+
+00000144 <ras_c>:
+ 144:	001a0a13          	addi	x20,x20,1
+ 148:	00008067          	jalr	x0,0(x1)
+
+0000014c <trap_handler>:
+ 14c:	341022f3          	csrrs	x5,mepc,x0
+ 150:	00428293          	addi	x5,x5,4
+ 154:	34129073          	csrrw	x0,mepc,x5
+ 158:	30200073          	mret
+
+0000015c <fail>:
+ 15c:	04600293          	addi	x5,x0,70
+ 160:	005ea023          	sw	x5,0(x29)
+ 164:	00100293          	addi	x5,x0,1
+ 168:	ff800313          	addi	x6,x0,-8
+ 16c:	00532023          	sw	x5,0(x6)
+
+00000170 <done>:
+ 170:	0000006f          	jal	x0,170 <done>

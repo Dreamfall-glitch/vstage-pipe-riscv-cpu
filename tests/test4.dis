@@ -1,0 +1,40 @@
+
+test4.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	10000eb7          	lui	x29,0x10000
+   4:	05800293          	addi	x5,x0,88
+   8:	005ea023          	sw	x5,0(x29) # 10000000 <UART_TX>
+   c:	00300413          	addi	x8,x0,3
+  10:	00000493          	addi	x9,x0,0
+  14:	00148493          	addi	x9,x9,1
+  18:	fff40413          	addi	x8,x8,-1
+  1c:	fe041ce3          	bne	x8,x0,14 <_start+0x14>
+  20:	00300293          	addi	x5,x0,3
+  24:	04549063          	bne	x9,x5,64 <fail>
+  28:	05900293          	addi	x5,x0,89
+  2c:	005ea023          	sw	x5,0(x29)
+  30:	00300413          	addi	x8,x0,3
+  34:	00000493          	addi	x9,x0,0
+  38:	00148493          	addi	x9,x9,1
+  3c:	fff40413          	addi	x8,x8,-1
+  40:	fe041ce3          	bne	x8,x0,38 <_start+0x38>
+  44:	00300293          	addi	x5,x0,3
+  48:	00549e63          	bne	x9,x5,64 <fail>
+  4c:	05a00293          	addi	x5,x0,90
+  50:	005ea023          	sw	x5,0(x29)
+  54:	00100293          	addi	x5,x0,1
+  58:	ff400313          	addi	x6,x0,-12
+  5c:	00532023          	sw	x5,0(x6)
+  60:	0180006f          	jal	x0,78 <fail+0x14>
+
+00000064 <fail>:
+  64:	04600293          	addi	x5,x0,70
+  68:	005ea023          	sw	x5,0(x29)
+  6c:	00100293          	addi	x5,x0,1
+  70:	ff800313          	addi	x6,x0,-8
+  74:	00532023          	sw	x5,0(x6)
+  78:	0000006f          	jal	x0,78 <fail+0x14>

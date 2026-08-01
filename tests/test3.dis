@@ -1,0 +1,199 @@
+
+test3.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	00000297          	auipc	x5,0x0
+   4:	28828293          	addi	x5,x5,648 # 288 <trap_handler>
+   8:	30529073          	csrrw	x0,mtvec,x5
+   c:	10000e37          	lui	x28,0x10000
+  10:	04300293          	addi	x5,x0,67
+  14:	005e2023          	sw	x5,0(x28) # 10000000 <UART_TX>
+  18:	05300293          	addi	x5,x0,83
+  1c:	005e2023          	sw	x5,0(x28)
+  20:	05200293          	addi	x5,x0,82
+  24:	005e2023          	sw	x5,0(x28)
+  28:	02000293          	addi	x5,x0,32
+  2c:	005e2023          	sw	x5,0(x28)
+  30:	05400293          	addi	x5,x0,84
+  34:	005e2023          	sw	x5,0(x28)
+  38:	04500293          	addi	x5,x0,69
+  3c:	005e2023          	sw	x5,0(x28)
+  40:	05300293          	addi	x5,x0,83
+  44:	005e2023          	sw	x5,0(x28)
+  48:	05400293          	addi	x5,x0,84
+  4c:	005e2023          	sw	x5,0(x28)
+  50:	00a00293          	addi	x5,x0,10
+  54:	005e2023          	sw	x5,0(x28)
+  58:	123452b7          	lui	x5,0x12345
+  5c:	67828293          	addi	x5,x5,1656 # 12345678 <UART_TX+0x2345678>
+  60:	34029073          	csrrw	x0,mscratch,x5
+  64:	34002373          	csrrs	x6,mscratch,x0
+  68:	123453b7          	lui	x7,0x12345
+  6c:	67838393          	addi	x7,x7,1656 # 12345678 <UART_TX+0x2345678>
+  70:	1c731e63          	bne	x6,x7,24c <test_fail>
+  74:	05400293          	addi	x5,x0,84
+  78:	005e2023          	sw	x5,0(x28)
+  7c:	03100293          	addi	x5,x0,49
+  80:	005e2023          	sw	x5,0(x28)
+  84:	02000293          	addi	x5,x0,32
+  88:	005e2023          	sw	x5,0(x28)
+  8c:	04f00293          	addi	x5,x0,79
+  90:	005e2023          	sw	x5,0(x28)
+  94:	04b00293          	addi	x5,x0,75
+  98:	005e2023          	sw	x5,0(x28)
+  9c:	00a00293          	addi	x5,x0,10
+  a0:	005e2023          	sw	x5,0(x28)
+  a4:	f14022f3          	csrrs	x5,mhartid,x0
+  a8:	1a029263          	bne	x5,x0,24c <test_fail>
+  ac:	05400293          	addi	x5,x0,84
+  b0:	005e2023          	sw	x5,0(x28)
+  b4:	03200293          	addi	x5,x0,50
+  b8:	005e2023          	sw	x5,0(x28)
+  bc:	02000293          	addi	x5,x0,32
+  c0:	005e2023          	sw	x5,0(x28)
+  c4:	04f00293          	addi	x5,x0,79
+  c8:	005e2023          	sw	x5,0(x28)
+  cc:	04b00293          	addi	x5,x0,75
+  d0:	005e2023          	sw	x5,0(x28)
+  d4:	00a00293          	addi	x5,x0,10
+  d8:	005e2023          	sw	x5,0(x28)
+  dc:	b00022f3          	csrrs	x5,mcycle,x0
+  e0:	00000013          	addi	x0,x0,0
+  e4:	00000013          	addi	x0,x0,0
+  e8:	00000013          	addi	x0,x0,0
+  ec:	b0002373          	csrrs	x6,mcycle,x0
+  f0:	1462fe63          	bgeu	x5,x6,24c <test_fail>
+  f4:	05400293          	addi	x5,x0,84
+  f8:	005e2023          	sw	x5,0(x28)
+  fc:	03300293          	addi	x5,x0,51
+ 100:	005e2023          	sw	x5,0(x28)
+ 104:	02000293          	addi	x5,x0,32
+ 108:	005e2023          	sw	x5,0(x28)
+ 10c:	04f00293          	addi	x5,x0,79
+ 110:	005e2023          	sw	x5,0(x28)
+ 114:	04b00293          	addi	x5,x0,75
+ 118:	005e2023          	sw	x5,0(x28)
+ 11c:	00a00293          	addi	x5,x0,10
+ 120:	005e2023          	sw	x5,0(x28)
+ 124:	00000417          	auipc	x8,0x0
+ 128:	00840413          	addi	x8,x8,8 # 12c <ecall_site>
+
+0000012c <ecall_site>:
+ 12c:	00000073          	ecall
+
+00000130 <ecall_return>:
+ 130:	342022f3          	csrrs	x5,mcause,x0
+ 134:	00b00313          	addi	x6,x0,11
+ 138:	10629a63          	bne	x5,x6,24c <test_fail>
+ 13c:	05400293          	addi	x5,x0,84
+ 140:	005e2023          	sw	x5,0(x28)
+ 144:	03400293          	addi	x5,x0,52
+ 148:	005e2023          	sw	x5,0(x28)
+ 14c:	02000293          	addi	x5,x0,32
+ 150:	005e2023          	sw	x5,0(x28)
+ 154:	04f00293          	addi	x5,x0,79
+ 158:	005e2023          	sw	x5,0(x28)
+ 15c:	04b00293          	addi	x5,x0,75
+ 160:	005e2023          	sw	x5,0(x28)
+ 164:	00a00293          	addi	x5,x0,10
+ 168:	005e2023          	sw	x5,0(x28)
+ 16c:	0e849063          	bne	x9,x8,24c <test_fail>
+ 170:	05400293          	addi	x5,x0,84
+ 174:	005e2023          	sw	x5,0(x28)
+ 178:	03500293          	addi	x5,x0,53
+ 17c:	005e2023          	sw	x5,0(x28)
+ 180:	02000293          	addi	x5,x0,32
+ 184:	005e2023          	sw	x5,0(x28)
+ 188:	04f00293          	addi	x5,x0,79
+ 18c:	005e2023          	sw	x5,0(x28)
+ 190:	04b00293          	addi	x5,x0,75
+ 194:	005e2023          	sw	x5,0(x28)
+ 198:	00a00293          	addi	x5,x0,10
+ 19c:	005e2023          	sw	x5,0(x28)
+ 1a0:	00800293          	addi	x5,x0,8
+ 1a4:	3002a073          	csrrs	x0,mstatus,x5
+ 1a8:	300022f3          	csrrs	x5,mstatus,x0
+ 1ac:	0082f293          	andi	x5,x5,8
+ 1b0:	08028e63          	beq	x5,x0,24c <test_fail>
+
+000001b4 <ecall_site_2>:
+ 1b4:	00000073          	ecall
+
+000001b8 <ecall_return_2>:
+ 1b8:	300022f3          	csrrs	x5,mstatus,x0
+ 1bc:	0082f293          	andi	x5,x5,8
+ 1c0:	08028663          	beq	x5,x0,24c <test_fail>
+ 1c4:	05400293          	addi	x5,x0,84
+ 1c8:	005e2023          	sw	x5,0(x28)
+ 1cc:	03600293          	addi	x5,x0,54
+ 1d0:	005e2023          	sw	x5,0(x28)
+ 1d4:	02000293          	addi	x5,x0,32
+ 1d8:	005e2023          	sw	x5,0(x28)
+ 1dc:	04f00293          	addi	x5,x0,79
+ 1e0:	005e2023          	sw	x5,0(x28)
+ 1e4:	04b00293          	addi	x5,x0,75
+ 1e8:	005e2023          	sw	x5,0(x28)
+ 1ec:	00a00293          	addi	x5,x0,10
+ 1f0:	005e2023          	sw	x5,0(x28)
+ 1f4:	04100293          	addi	x5,x0,65
+ 1f8:	005e2023          	sw	x5,0(x28)
+ 1fc:	04c00293          	addi	x5,x0,76
+ 200:	005e2023          	sw	x5,0(x28)
+ 204:	04c00293          	addi	x5,x0,76
+ 208:	005e2023          	sw	x5,0(x28)
+ 20c:	02000293          	addi	x5,x0,32
+ 210:	005e2023          	sw	x5,0(x28)
+ 214:	05000293          	addi	x5,x0,80
+ 218:	005e2023          	sw	x5,0(x28)
+ 21c:	04100293          	addi	x5,x0,65
+ 220:	005e2023          	sw	x5,0(x28)
+ 224:	05300293          	addi	x5,x0,83
+ 228:	005e2023          	sw	x5,0(x28)
+ 22c:	05300293          	addi	x5,x0,83
+ 230:	005e2023          	sw	x5,0(x28)
+ 234:	00a00293          	addi	x5,x0,10
+ 238:	005e2023          	sw	x5,0(x28)
+ 23c:	00100293          	addi	x5,x0,1
+ 240:	ff400313          	addi	x6,x0,-12
+ 244:	00532023          	sw	x5,0(x6)
+ 248:	03c0006f          	jal	x0,284 <test_done>
+
+0000024c <test_fail>:
+ 24c:	10000e37          	lui	x28,0x10000
+ 250:	04600293          	addi	x5,x0,70
+ 254:	005e2023          	sw	x5,0(x28) # 10000000 <UART_TX>
+ 258:	04100293          	addi	x5,x0,65
+ 25c:	005e2023          	sw	x5,0(x28)
+ 260:	04900293          	addi	x5,x0,73
+ 264:	005e2023          	sw	x5,0(x28)
+ 268:	04c00293          	addi	x5,x0,76
+ 26c:	005e2023          	sw	x5,0(x28)
+ 270:	00a00293          	addi	x5,x0,10
+ 274:	005e2023          	sw	x5,0(x28)
+ 278:	00100293          	addi	x5,x0,1
+ 27c:	ff800313          	addi	x6,x0,-8
+ 280:	00532023          	sw	x5,0(x6)
+
+00000284 <test_done>:
+ 284:	0000006f          	jal	x0,284 <test_done>
+
+00000288 <trap_handler>:
+ 288:	34029073          	csrrw	x0,mscratch,x5
+ 28c:	342022f3          	csrrs	x5,mcause,x0
+ 290:	00b00313          	addi	x6,x0,11
+ 294:	02629263          	bne	x5,x6,2b8 <trap_unknown>
+ 298:	341024f3          	csrrs	x9,mepc,x0
+ 29c:	00448293          	addi	x5,x9,4
+ 2a0:	34129073          	csrrw	x0,mepc,x5
+ 2a4:	100002b7          	lui	x5,0x10000
+ 2a8:	04500313          	addi	x6,x0,69
+ 2ac:	0062a023          	sw	x6,0(x5) # 10000000 <UART_TX>
+ 2b0:	00a00313          	addi	x6,x0,10
+ 2b4:	0062a023          	sw	x6,0(x5)
+
+000002b8 <trap_unknown>:
+ 2b8:	340022f3          	csrrs	x5,mscratch,x0
+ 2bc:	30200073          	mret

@@ -1,0 +1,79 @@
+
+test0.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	000010b7          	lui	x1,0x1
+   4:	00000197          	auipc	x3,0x0
+   8:	06400213          	addi	x4,x0,100
+   c:	fff00293          	addi	x5,x0,-1
+  10:	0002a313          	slti	x6,x5,0
+  14:	0012b393          	sltiu	x7,x5,1
+  18:	0ff24413          	xori	x8,x4,255
+  1c:	00f26493          	ori	x9,x4,15
+  20:	00f27513          	andi	x10,x4,15
+  24:	00221593          	slli	x11,x4,0x2
+  28:	0015d613          	srli	x12,x11,0x1
+  2c:	4042d693          	srai	x13,x5,0x4
+  30:	00c58733          	add	x14,x11,x12
+  34:	40c587b3          	sub	x15,x11,x12
+  38:	00621833          	sll	x16,x4,x6
+  3c:	0042a8b3          	slt	x17,x5,x4
+  40:	00523933          	sltu	x18,x4,x5
+  44:	008249b3          	xor	x19,x4,x8
+  48:	0065da33          	srl	x20,x11,x6
+  4c:	4062dab3          	sra	x21,x5,x6
+  50:	00a4eb33          	or	x22,x9,x10
+  54:	00a4fbb3          	and	x23,x9,x10
+  58:	00004137          	lui	x2,0x4
+  5c:	00e12023          	sw	x14,0(x2) # 4000 <loop_end+0x3f44>
+  60:	00f11223          	sh	x15,4(x2)
+  64:	00410323          	sb	x4,6(x2)
+  68:	00012c03          	lw	x24,0(x2)
+  6c:	000c0cb3          	add	x25,x24,x0
+  70:	00411d03          	lh	x26,4(x2)
+  74:	00415d83          	lhu	x27,4(x2)
+  78:	00610e03          	lb	x28,6(x2)
+  7c:	00614e83          	lbu	x29,6(x2)
+  80:	00800f6f          	jal	x30,88 <label_jalr_test>
+
+00000084 <label_back>:
+  84:	0080006f          	jal	x0,8c <branch_test>
+
+00000088 <label_jalr_test>:
+  88:	000f0067          	jalr	x0,0(x30)
+
+0000008c <branch_test>:
+  8c:	00420263          	beq	x4,x4,90 <branch_trap_1>
+
+00000090 <branch_trap_1>:
+  90:	00521263          	bne	x4,x5,94 <branch_trap_2>
+
+00000094 <branch_trap_2>:
+  94:	0042c263          	blt	x5,x4,98 <branch_trap_3>
+
+00000098 <branch_trap_3>:
+  98:	00525263          	bge	x4,x5,9c <branch_trap_4>
+
+0000009c <branch_trap_4>:
+  9c:	00526263          	bltu	x4,x5,a0 <branch_trap_5>
+
+000000a0 <branch_trap_5>:
+  a0:	00007663          	bgeu	x0,x0,ac <branch_pass>
+
+000000a4 <fail_trap>:
+  a4:	0deade37          	lui	x28,0xdead
+
+000000a8 <loop_fail>:
+  a8:	0000006f          	jal	x0,a8 <loop_fail>
+
+000000ac <branch_pass>:
+  ac:	0000ee37          	lui	x28,0xe
+  b0:	0ade0e13          	addi	x28,x28,173 # e0ad <loop_end+0xdff1>
+  b4:	00004137          	lui	x2,0x4
+  b8:	01c12423          	sw	x28,8(x2) # 4008 <loop_end+0x3f4c>
+
+000000bc <loop_end>:
+  bc:	0000006f          	jal	x0,bc <loop_end>

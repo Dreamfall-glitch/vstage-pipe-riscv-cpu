@@ -1,0 +1,18 @@
+
+test_simple.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	100002b7          	lui	x5,0x10000
+   4:	04100313          	addi	x6,x0,65
+   8:	0062a023          	sw	x6,0(x5) # 10000000 <test_done+0xfffffe0>
+   c:	00a00313          	addi	x6,x0,10
+  10:	0062a023          	sw	x6,0(x5)
+  14:	00100293          	addi	x5,x0,1
+  18:	ff400313          	addi	x6,x0,-12
+  1c:	00532023          	sw	x5,0(x6)
+
+00000020 <test_done>:
+  20:	0000006f          	jal	x0,20 <test_done>
