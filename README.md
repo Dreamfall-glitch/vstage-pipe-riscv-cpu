@@ -20,7 +20,7 @@ You can check the tools with:
 ```bash
 verilator --version
 gtkwave --version
-riscv64-unknown-elf-gcc --version
+riscv32-unknown-elf-gcc --version
 make --version
 ```
 
